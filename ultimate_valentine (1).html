@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine? 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe6ea 100%);
+      color: #1f2328;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    .name {
+      color: #d73a49;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    h2 {
+      margin-top: 24px;
+      color: #d73a49;
+    }
+
+    button {
+      margin: 12px;
+      padding: 14px 28px;
+      font-size: 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background-color: #d73a49;
+      color: white;
+    }
+
+    .no {
+      background-color: #f3f4f6;
+      color: #333;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #d73a49;
+      display: none;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #6e7781;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      top: -80px;
+      font-size: 60px;
+      animation: fall linear infinite;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh);
+      }
+    }
+
+    /* Music button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #d73a49;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hi <span class="name">Maame Afowaa</span> 💕</h1>
+    <p>
+      From the first smile to every moment after,<br>
+      you make my world warmer and brighter.
+    </p>
+
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" id="noBtn">No 😅</button>
+
+    <div class="message" id="message"></div>
+
+    <footer>
+      Forever yours,<br>❤️ Kobe
+    </footer>
+  </div>
+
+  <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c2c8e47c7.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function yesClicked() {
+      const msg = document.getElementById("message");
+      msg.style.display = "block";
+      msg.textContent = "She said YES 💃🏽❤️ I’m the luckiest man alive!";
+    }
+
+    // Runaway No button
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Falling balloons
+    const balloonEmojis = ["🎈", "❤️"];
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+
+      setTimeout(() => balloon.remove(), 10000);
+    }
+    setInterval(createBalloon, 250);
+
+    // Music control
+    const music = document.getElementById("music");
+    let playing = false;
+    function toggleMusic() {
+      if (!playing) {
+        music.play();
+      } else {
+        music.pause();
+      }
+      playing = !playing;
+    }
+  </script>
+
+</body>
+</html>
